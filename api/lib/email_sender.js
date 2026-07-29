@@ -1,5 +1,5 @@
 // Ferramenta para formatar e disparar e-mails de orçamento com design premium inspirado na referência
-const nodemailer = require('nodemailer');
+import nodemailer from 'nodemailer'; // Uso de import (ES Modules) compatível com o ambiente Vite
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',
@@ -177,4 +177,4 @@ async function sendOrcamentoEmail(orcamentoData, recipientEmail) {
   return await transporter.sendMail(mailOptions);
 }
 
-module.exports = { sendOrcamentoEmail };
+export { sendOrcamentoEmail }; // Exportação via ES Modules

@@ -1,8 +1,8 @@
 // api/orcamento.js
-const { google } = require('googleapis');
-const { sendOrcamentoEmail } = require('./lib/email_sender');
+import { google } from 'googleapis';
+import { sendOrcamentoEmail } from './lib/email_sender.js';
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   // 1. Permite apenas requisições do tipo POST
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Método não permitido. Use POST.' });
