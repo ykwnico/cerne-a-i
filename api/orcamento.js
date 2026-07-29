@@ -54,7 +54,7 @@ export default async function handler(req, res) {
 
     // 5. Retorna sucesso para o Frontend
     return res.status(200).json({ message: 'Orçamento registrado e e-mail enviado com sucesso!' });
-
+    
   } catch (error) {
     console.error('Erro ao processar orçamento:', error);
     return res.status(500).json({ error: 'Erro interno ao salvar dados ou enviar e-mail.' });
