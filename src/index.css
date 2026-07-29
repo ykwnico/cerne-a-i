@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1A1815;
+  --color-secondary: #A87F4D;
+  --color-accent: #C5A059;
+  --color-background: #FDFBF7;
+  --color-surface: #F5F0EB;
+  --color-surface-hover: #EFE7DF;
+  
+  --color-text-primary: #1A1815;
+  --color-text-secondary: #6B6459;
+  --color-text-light: #FDFBF7;
+  
+  --color-error: #B91C1C;
+  --color-success: #15803D;
+  --color-border: rgba(26, 24, 21, 0.12);
+
+  --font-serif: "Playfair Display", "Cormorant Garamond", "Cinzel", serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", "Montserrat", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-background)] text-[var(--color-text-primary)] font-sans antialiased;
+    margin: 0;
+    padding: 0;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-normal;
+  }
+}
+
+@layer components {
+  .btnPrimary {
+    @apply bg-[var(--color-primary)] text-[var(--color-text-light)] border border-[var(--color-primary)] px-7 py-3.5 text-sm font-medium tracking-widest uppercase cursor-pointer transition-all duration-300;
+  }
+
+  .btnPrimary:hover {
+    @apply bg-[var(--color-secondary)] border-[var(--color-secondary)] text-white;
+  }
+
+  .btnSecondary {
+    @apply bg-transparent text-[var(--color-text-primary)] border border-[var(--color-border)] px-7 py-3.5 text-sm cursor-pointer transition-all duration-300;
+  }
+
+  .btnSecondary:hover {
+    @apply border-[var(--color-text-primary)];
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    @apply w-full px-4 py-3 bg-white border border-[var(--color-border)] rounded-none text-base text-[var(--color-text-primary)] outline-none transition-colors duration-200;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    @apply border-[var(--color-secondary)];
+  }
+
+  /* Animações Premium de Entrada */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
