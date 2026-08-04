@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { DevSignature } from './SignatureTags';
 
 const Footer = () => {
   return (
@@ -18,6 +19,10 @@ const Footer = () => {
           <p className="text-[var(--color-text-secondary)] text-sm leading-relaxed mt-2 max-w-xs">
             Transformando espaços e elevando o padrão do morar com sofisticação, essência e design atemporal.
           </p>
+          {/* Selo de assinatura do desenvolvedor */}
+          <div className="mt-4">
+            <DevSignature />
+          </div>
         </div>
 
         {/* Coluna 2: Links */}
@@ -54,6 +59,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/10 text-center text-xs text-[var(--color-text-secondary)]">
         © 2026 Cerne Arquitetura & Interiores. Todos os direitos reservados.
       </div>
+
     </footer>
   );
 };
